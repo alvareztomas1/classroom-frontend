@@ -1,0 +1,50 @@
+{
+  "name": "classroom-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start:dev": "next dev",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "format": "prettier \"src/**/*.{js,jsx,ts,tsx,json}\" \"playwright/**/*.{js,jsx,ts,tsx,json}\" \"./*.{js,cjs,ts,json}\" --write",
+    "lint": "eslint \"src/**/*.{js,jsx,ts,tsx,json}\" \"playwright/**/*.{js,jsx,ts,tsx,json}\" \"./*.{js,cjs,ts,json}\" --fix",
+    "test": "playwright test && npm run test:coverage",
+    "test:ui": "playwright test --ui",
+    "test:coverage": "npx nyc report --reporter text --reporter=lcov",
+    "test:install": "playwright install --with-deps",
+    "test:clear": "playwright uninstall --all && npx del-cli playwright-report playwright/.cache coverage",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx,ts,tsx,json}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "./*.{js,ts,json}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "next": "15.5.0",
+    "playwright-test-coverage": "^1.2.12",
+    "prettier": "^3.6.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4",
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-istanbul": "^7.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.0",
+    "husky": "^9.1.7",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

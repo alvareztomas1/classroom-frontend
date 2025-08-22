@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@context/*": ["../src/context/*"],
+      "@asset/*": ["../src/asset/*"],
+      "@component/*": ["../src/app/component/*"],
+      "@config/*": ["../src/app/config/*"],
+      "@page/*": ["../src/app/page/*"],
+      "@/*": ["../src/app/*"]
+    }
+  },
+  "include": ["**/*.ts", "../src", ""]
+}
